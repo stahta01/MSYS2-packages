@@ -2,7 +2,7 @@
 
 pkgname="msys2-w32api-headers"
 pkgver=14.0.0.r777.g38da246f8
-pkgrel=1
+pkgrel=2
 pkgdesc="Win32 API headers for MSYS2 32bit toolchain"
 arch=('i686' 'x86_64')
 url="https://www.mingw-w64.org/"
@@ -14,12 +14,19 @@ msys2_references=(
 license=('spdx:ZPL-2.1 AND LGPL-2.1-or-later')
 makedepends=('git')
 _commit='38da246f8b5ba7bf4a8c7f01fca63febd2de53a1'
-source=("mingw-w64"::"git+https://git.code.sf.net/p/mingw-w64/mingw-w64#commit=$_commit")
-sha256sums=('d0ea6ec2d56a34e37f16274873926cea86c1159b1b910d33140f7b7bba2af661')
+source=("mingw-w64"::"git+https://git.code.sf.net/p/mingw-w64/mingw-w64#commit=$_commit"
+        '001-Replace-LONG-with-LONG64.patch')
+sha256sums=('d0ea6ec2d56a34e37f16274873926cea86c1159b1b910d33140f7b7bba2af661'
+            '1f42f719f50b5682826a69db1048a519eb024e9a685b0b88862f46d2b2d4e21c')
 
 pkgver() {
   cd mingw-w64
   git describe --long ${_commit} | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//g'
+}
+
+prepare() {
+  cd mingw-w64
+  patch --forward -p1 -i ${srcdir}/001-Replace-LONG-with-LONG64.patch
 }
 
 build() {
