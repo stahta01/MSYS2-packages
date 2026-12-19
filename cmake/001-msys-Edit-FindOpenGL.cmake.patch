@@ -1,0 +1,41 @@
+From 415f9dbe576db5aa1dc73f9ff32f4e53636627a2 Mon Sep 17 00:00:00 2001
+From: Tim Stahlhut <stahta01@gmail.com>
+Date: Wed, 12 Aug 2026 14:05:54 -0400
+Subject: msys: Edit FindOpenGL.cmake
+
+---
+ Modules/FindOpenGL.cmake | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/Modules/FindOpenGL.cmake b/Modules/FindOpenGL.cmake
+index 101dbad77e..90b0a112d6 100644
+--- a/Modules/FindOpenGL.cmake
++++ b/Modules/FindOpenGL.cmake
+@@ -336,7 +336,7 @@ endforeach()
+ 
+ set(_OpenGL_CACHE_VARS)
+ 
+-if (WIN32)
++if (WIN32 AND NOT MSYS)
+ 
+   if(BORLAND)
+     set (OPENGL_gl_LIBRARY import32 CACHE STRING "OpenGL library for win32")
+@@ -346,6 +346,15 @@ if (WIN32)
+     set (OPENGL_glu_LIBRARY glu32 CACHE STRING "GLU library for win32")
+   endif()
+ 
++  list(APPEND _OpenGL_CACHE_VARS
++    OPENGL_gl_LIBRARY
++    OPENGL_glu_LIBRARY
++    )
++elseif (MSYS)
++
++    set (OPENGL_gl_LIBRARY opengl32 CACHE STRING "OpenGL library for msys")
++    set (OPENGL_glu_LIBRARY glu32 CACHE STRING "GLU library for msys")
++
+   list(APPEND _OpenGL_CACHE_VARS
+     OPENGL_gl_LIBRARY
+     OPENGL_glu_LIBRARY
+-- 
+2.53.0.windows.2
+
